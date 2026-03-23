@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id          String            @id @default(uuid())
+  createdAt   DateTime          @default(now())
+  name        String
+  email       String?           @unique
+  phone       String?
+  department  String?
+  position    String?
+  address     String?
+  updatedAt   DateTime          @updatedAt
+  logs        EmployeeLogs[]
+  breaks      Breaks[]
+  hasVisitors Boolean           @default(false)
+  visitors    VisitorsEntries[]
+}
+
+model EmployeeLogs {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  LogType    LogType
+  details    String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Breaks {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  startTime  DateTime
+  endTime    DateTime
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  details    String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Visitors {
+  id        String            @id @default(uuid())
+  createdAt DateTime          @default(now())
+  name      String
+  email     String?
+  details   String?
+  company   String?
+  updatedAt DateTime          @updatedAt
+  entries   VisitorsEntries[]
+  // documentId String?
+}
+
+model VisitorsEntries {
+  id             String    @id @default(uuid())
+  createdAt      DateTime  @default(now())
+  visitorId      String
+  visitor        Visitors  @relation(fields: [visitorId], references: [id])
+  visitpurpose   VisitType
+  employeeId     String
+  employee       Employee  @relation(fields: [employeeId], references: [id])
+  visitDate      DateTime
+  details        String?
+  updatedAt      DateTime  @updatedAt
+  documentUrl1   String?
+  documentUrl2   String?
+  signatureImage String?
+
+  @@index([visitorId])
+  @@index([employeeId])
+}
+
+enum VisitType {
+  MEETING
+  DELIVERY
+  PICKUP
+  INSPECTION
+  AUDIT
+  MAINTENANCE
+  TRAINING
+  OTHER
+}
+
+enum LogType {
+  IN
+  OUT
+  BREAK
+}
