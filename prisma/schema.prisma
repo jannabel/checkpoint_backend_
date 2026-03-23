@@ -1,0 +1,159 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id          String            @id @default(uuid())
+  createdAt   DateTime          @default(now())
+  name        String
+  email       String?           @unique
+  phone       String?
+  payrate     Float?
+  accountNumber String?
+  salary_type SalaryType?
+  baseSalary  Float?
+  department  String?
+  position    String?
+  address     String?
+  updatedAt   DateTime          @updatedAt
+  logs        EmployeeLogs[]
+  breaks      Breaks[]
+  hasVisitors Boolean           @default(false)
+  visitors    VisitorsEntries[]
+  payments    EmployeePayments[]
+  hasFaceRegistered Boolean     @default(false)
+  faceId      String?
+  active      Boolean           @default(true)
+}
+enum SalaryType {
+  HOURLY
+  BIWEEKLY
+}
+
+model EmployeePayments{
+  id String @id @default(uuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  startDate DateTime
+  EndDate     DateTime
+  hoursWorked Float
+  payrate Float
+}
+
+
+model EmployeeLogs {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  LogType    LogType
+  details    String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Breaks {
+  id         String    @id @default(uuid())
+  createdAt  DateTime  @default(now())
+  startTime  DateTime
+  endTime    DateTime?
+  employeeId String
+  employee   Employee  @relation(fields: [employeeId], references: [id])
+  details    String?
+  updatedAt  DateTime  @updatedAt
+}
+
+model Visitors {
+  id        String            @id @default(uuid())
+  createdAt DateTime          @default(now())
+  name      String
+  email     String?
+  documentId String?
+  documentType String?
+  countryOfOrigin String?
+  details   String?
+  company   String?
+  updatedAt DateTime          @updatedAt
+  entries   VisitorsEntries[]
+  // documentId String?
+  NDA       NDA?              @relation(fields: [nDAId], references: [id])
+  nDAId     String?
+}
+
+model NDA {
+  id        String     @id @default(uuid())
+  createdAt DateTime   @default(now())
+  name      String
+  url       String?
+  isActive  Boolean
+  visitors  Visitors[]
+
+  VisitorsEntries VisitorsEntries[]
+}
+
+model VisitType {
+  id          String            @id @default(uuid())
+  createdAt   DateTime          @default(now())
+  name        String            @unique
+  description String?
+  isActive    Boolean           @default(true)
+  updatedAt   DateTime          @updatedAt
+  entries     VisitorsEntries[]
+}
+
+model VisitorsEntries {
+  id               String    @id @default(uuid())
+  createdAt        DateTime  @default(now())
+  visitorId        String
+  visitor          Visitors  @relation(fields: [visitorId], references: [id])
+  visitTypeId      String
+  visitType        VisitType @relation(fields: [visitTypeId], references: [id])
+  employeeId       String
+  employee         Employee  @relation(fields: [employeeId], references: [id])
+  visitDate        DateTime
+  details          String?
+  updatedAt        DateTime  @updatedAt
+  documentUrl1     String?
+  documentUrl2     String?
+  signatureImage   String?
+  endTime          DateTime?
+  printedLabel     Boolean   @default(false)
+  printedLabelDate DateTime?
+  ndaId            String
+  nda              NDA       @relation(fields: [ndaId], references: [id])
+
+  @@index([visitorId])
+  @@index([employeeId])
+  @@index([visitTypeId])
+}
+
+
+
+enum LogType {
+  IN
+  OUT
+  BREAK
+}
+
+model WalletRegistration {
+  id                       String @id @default(uuid())
+  userId                   String?
+  serialNumber             String
+  deviceLibraryIdentifier  String
+  pushToken                String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@unique([deviceLibraryIdentifier, serialNumber])
+}
+

@@ -1,0 +1,275 @@
+import { UpdateVisitorDto } from './dto/update-visitor.dto';
+import { PrismaService } from 'src/prisma/prisma.service';
+import { RegisterVisitDto } from './dto/create-visitor.dto';
+import { JwtService } from '../jwt/jwt.service';
+export declare class VisitorsService {
+    private prisma;
+    private jwtService;
+    constructor(prisma: PrismaService, jwtService: JwtService);
+    create(dto: RegisterVisitDto): Promise<{
+        visitor: {
+            name: string;
+            email: string | null;
+            details: string | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            countryOfOrigin: string | null;
+            company: string | null;
+            documentType: string | null;
+            documentId: string | null;
+            nDAId: string | null;
+        };
+        entry: {
+            employee: {
+                name: string;
+                email: string | null;
+                phone: string | null;
+                department: string | null;
+                position: string | null;
+                address: string | null;
+                hasVisitors: boolean;
+                payrate: number | null;
+                salary_type: import(".prisma/client").$Enums.SalaryType | null;
+                baseSalary: number | null;
+                accountNumber: string | null;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date | null;
+            };
+            visitType: {
+                name: string;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                description: string | null;
+                isActive: boolean;
+            };
+            visitor: {
+                name: string;
+                email: string | null;
+                details: string | null;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                countryOfOrigin: string | null;
+                company: string | null;
+                documentType: string | null;
+                documentId: string | null;
+                nDAId: string | null;
+            };
+        } & {
+            details: string | null;
+            employeeId: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            endTime: Date | null;
+            documentUrl1: string | null;
+            documentUrl2: string | null;
+            signatureImage: string | null;
+            visitTypeId: string;
+            ndaId: string;
+            visitorId: string;
+            visitDate: Date;
+            printedLabel: boolean;
+            printedLabelDate: Date | null;
+        };
+        token: string;
+        userId: string;
+    }>;
+    validateVisitor(visitorId: string): Promise<{
+        action: string;
+        message: string;
+        employee: {
+            name: string;
+            email: string | null;
+            phone: string | null;
+            department: string | null;
+            position: string | null;
+            address: string | null;
+            hasVisitors: boolean;
+            payrate: number | null;
+            salary_type: import(".prisma/client").$Enums.SalaryType | null;
+            baseSalary: number | null;
+            accountNumber: string | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date | null;
+        };
+        visitType: {
+            name: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            description: string | null;
+            isActive: boolean;
+        };
+        visitor: {
+            name: string;
+            email: string | null;
+            details: string | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            countryOfOrigin: string | null;
+            company: string | null;
+            documentType: string | null;
+            documentId: string | null;
+            nDAId: string | null;
+        };
+        details: string | null;
+        employeeId: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        endTime: Date | null;
+        documentUrl1: string | null;
+        documentUrl2: string | null;
+        signatureImage: string | null;
+        visitTypeId: string;
+        ndaId: string;
+        visitorId: string;
+        visitDate: Date;
+        printedLabel: boolean;
+        printedLabelDate: Date | null;
+    }>;
+    printLabel(id: string): Promise<{
+        entry: {
+            employee: {
+                name: string;
+                email: string | null;
+                phone: string | null;
+                department: string | null;
+                position: string | null;
+                address: string | null;
+                hasVisitors: boolean;
+                payrate: number | null;
+                salary_type: import(".prisma/client").$Enums.SalaryType | null;
+                baseSalary: number | null;
+                accountNumber: string | null;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date | null;
+            };
+            visitType: {
+                name: string;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                description: string | null;
+                isActive: boolean;
+            };
+            visitor: {
+                name: string;
+                email: string | null;
+                details: string | null;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                countryOfOrigin: string | null;
+                company: string | null;
+                documentType: string | null;
+                documentId: string | null;
+                nDAId: string | null;
+            };
+        } & {
+            details: string | null;
+            employeeId: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            endTime: Date | null;
+            documentUrl1: string | null;
+            documentUrl2: string | null;
+            signatureImage: string | null;
+            visitTypeId: string;
+            ndaId: string;
+            visitorId: string;
+            visitDate: Date;
+            printedLabel: boolean;
+            printedLabelDate: Date | null;
+        };
+        message: string;
+        printedAt: Date;
+    }>;
+    getAllVisitorsEmployee(): import(".prisma/client").Prisma.PrismaPromise<{
+        name: string;
+        email: string | null;
+        phone: string | null;
+        department: string | null;
+        position: string | null;
+        address: string | null;
+        hasVisitors: boolean;
+        payrate: number | null;
+        salary_type: import(".prisma/client").$Enums.SalaryType | null;
+        baseSalary: number | null;
+        accountNumber: string | null;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date | null;
+    }[]>;
+    findAll(): import(".prisma/client").Prisma.PrismaPromise<({
+        entries: ({
+            employee: {
+                name: string;
+                email: string | null;
+                phone: string | null;
+                department: string | null;
+                position: string | null;
+                address: string | null;
+                hasVisitors: boolean;
+                payrate: number | null;
+                salary_type: import(".prisma/client").$Enums.SalaryType | null;
+                baseSalary: number | null;
+                accountNumber: string | null;
+                id: string;
+                createdAt: Date;
+                updatedAt: Date | null;
+            };
+        } & {
+            details: string | null;
+            employeeId: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            endTime: Date | null;
+            documentUrl1: string | null;
+            documentUrl2: string | null;
+            signatureImage: string | null;
+            visitTypeId: string;
+            ndaId: string;
+            visitorId: string;
+            visitDate: Date;
+            printedLabel: boolean;
+            printedLabelDate: Date | null;
+        })[];
+    } & {
+        name: string;
+        email: string | null;
+        details: string | null;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        countryOfOrigin: string | null;
+        company: string | null;
+        documentType: string | null;
+        documentId: string | null;
+        nDAId: string | null;
+    })[]>;
+    getByEmail(email: string): import(".prisma/client").Prisma.Prisma__VisitorsClient<{
+        name: string;
+        email: string | null;
+        details: string | null;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        countryOfOrigin: string | null;
+        company: string | null;
+        documentType: string | null;
+        documentId: string | null;
+        nDAId: string | null;
+    } | null, null, import("@prisma/client/runtime/library").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
+    update(id: number, updateVisitorDto: UpdateVisitorDto): string;
+    remove(id: number): string;
+}
