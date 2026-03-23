@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.com.rivero",
+  "serialNumber": "",
+  "webServiceURL": "https://checkpointbackend-production.up.railway.app/passes/v1",
+  "authenticationToken": "rivero",
+  "teamIdentifier": "KQKP59ZQDG",
+  "organizationName": "RIVERO",
+  "description": "RIVERO Employee Access Pass",
+  "foregroundColor": "rgb(255, 255, 255)",
+  "backgroundColor": "rgb(35, 92, 242)",
+  "labelColor": "rgb(255, 255, 255)", 
+  "generic": {
+    "primaryFields": [
+      {
+        "key": "employee_name",
+        "label": "Name",
+        "value": "Employee Name"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "status",
+        "label": "Status",
+        "value": "Inactive"  
+      },
+      {
+        "key": "position",
+        "label": "Position",
+        "value": "Warehouse"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "email",
+        "label": "Email",
+        "value": "employee@rivero.com"
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "token_placeholder",
+      "messageEncoding": "iso-8859-1"
+    }
+  ]
+} 
